@@ -1,6 +1,13 @@
- function handleTimelineClick(element) {
-            element.classList.add('zk-removed');
-            checkIfAllTimelineItemsRemoved();
+        function handleTimelineClick(element) {
+            // Wenn das Element noch NICHT gedreht ist, drehe es um (1. Klick)
+            if (!element.classList.contains('is-flipped')) {
+                element.classList.add('is-flipped');
+            } 
+            // Wenn es bereits gedreht ist, schiebe es weg (2. Klick)
+            else {
+                element.classList.add('zk-removed');
+                checkIfAllTimelineItemsRemoved();
+            }
         }
 
         function checkIfAllTimelineItemsRemoved() {
@@ -14,10 +21,12 @@
         }
 
         function resetTimeline() {
-            const removedItems = document.querySelectorAll('#zk-timeline-stack .zk-timeline-item.zk-removed');
+            const removedItems = document.querySelectorAll('#zk-timeline-stack .zk-timeline-item');
 
             removedItems.forEach(item => {
+                // Entfernen der Klassen bringt die Karten zurück und dreht sie wieder auf die Vorderseite
                 item.classList.remove('zk-removed');
+                item.classList.remove('is-flipped');
             });
 
             document.getElementById('zk-timeline-restart-container').style.display = 'none';
